@@ -1,6 +1,6 @@
 [wrap-git]
 url=https://gitlab.gnome.org/bugaevc/peel.git
-revision=HEAD
+revision=d0292366a7d26ac2d17d7342043ed09ba266bf35
 depth=1
 
 [provide]
