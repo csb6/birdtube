@@ -303,7 +303,13 @@ peel::String decode_base64(peel::ArrayRef<const uint8_t> base64_text)
     auto* out_buffer = (uint8_t*)g_malloc(out_buffer_len);
     int state = 0;
     unsigned save = 0;
-    glib::base64_decode_step(base64_text, out_buffer, &state, &save);
+    g_base64_decode_step(
+        reinterpret_cast<const gchar*>(base64_text.data()),
+        base64_text.size(),
+        reinterpret_cast<guchar*>(out_buffer),
+        &state,
+        &save
+    );
     return peel::String::adopt_string((char*)out_buffer);
 }
 

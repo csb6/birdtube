@@ -2,7 +2,7 @@ id: im.pidgin.Purple3.Plugin.BirdTube
 runtime: im.pidgin.Pidgin3
 runtime-version: default
 branch: default
-sdk: org.gnome.Sdk//50
+sdk: org.gnome.Sdk//51
 separate-locales: false
 build-extension: true
 build-options:

@@ -1,3 +1,6 @@
+# GLib
+skip g_base64_decode_step
+
 # libsoup
 vararg soup_server_new argv
 
