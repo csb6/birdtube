@@ -279,10 +279,6 @@ Task<void> ChatClient::Impl::refresh_access_token_async(gio::Cancellable* cancel
     schedule_access_token_refresh();
 
     g_message("Refreshed access token\n");
-    g_message("Access token: %s\n", this->proxy->get_access_token());
-    g_message("Refresh token: %s\n", this->proxy->get_refresh_token());
-    auto expiration = this->proxy->get_access_token_expiration();
-    g_message("Token expiration: %s\n", expiration->format_iso8601().c_str());
     co_return error;
 }
 
