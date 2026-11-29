@@ -300,13 +300,13 @@ peel::String decode_base64(peel::ArrayRef<const uint8_t> base64_text)
 {
     // +1 for null terminator
     size_t out_buffer_len = (base64_text.size() / 4) * 3 + 3 + 1;
-    auto* out_buffer = (uint8_t*)g_malloc(out_buffer_len);
+    auto* out_buffer = (uint8_t*)g_malloc0(out_buffer_len);
     int state = 0;
     unsigned save = 0;
     g_base64_decode_step(
         reinterpret_cast<const gchar*>(base64_text.data()),
         base64_text.size(),
-        reinterpret_cast<guchar*>(out_buffer),
+        out_buffer,
         &state,
         &save
     );

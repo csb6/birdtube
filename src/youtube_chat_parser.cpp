@@ -171,7 +171,7 @@ peel::RefPtr<glib::Bytes> create_text_message(const char* live_chat_id, const ch
 static
 std::optional<ChatMessage> parse_chat_message(json::Node* item)
 {
-    ChatMessage message;
+    ChatMessage message{};
 
     auto message_type_name = match_json_string(item, "$.snippet.type");
     if(!message_type_name) {
