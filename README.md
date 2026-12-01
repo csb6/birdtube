@@ -1,6 +1,6 @@
 # BirdTube
 
-BirdTube is a plugin for [Pidgin 3](https://pidgin.im/) that makes it possible to interact with YouTube live chats from within Pidgin.
+BirdTube is a plugin for [Pidgin 3](https://pidgin.im/) that makes it possible to chat in YouTube live chats using Pidgin.
 
 This is an unofficial plugin not affiliated with or endorsed by either Pidgin or YouTube.
 
