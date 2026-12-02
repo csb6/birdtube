@@ -423,7 +423,12 @@ Task<void> ChatClient::send_message_async(std::string stream_url, const char* me
     // Note: use passed in cancellable instead of m_impl->cancellable since this is a one-off
     //   operation and not a periodic operation
     m_impl->session->send_and_read_async(request, G_PRIORITY_DEFAULT, cancellable, result.callback());
-    m_impl->session->send_and_read_finish(co_await result, &error);
+    auto send_receipt = m_impl->session->send_and_read_finish(co_await result, &error);
+    // Note: error here means 'got a syntactically correct HTTP response'
+    if(!error) {
+        // See if the message was actually sent (return an error with a reason if not)
+        co_return parse_send_receipt(send_receipt->get_data());
+    }
     co_return error;
 }
 

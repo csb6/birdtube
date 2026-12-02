@@ -85,12 +85,12 @@ std::expected<StreamInfo, ErrorPtr> parse_stream_info(peel::ArrayRef<const uint8
     // Get stream title
     auto title = match_json_string(*root, "$.items[*].snippet.title");
     if(!title) {
-        return std::unexpected(ErrorPtr(YOUTUBE_CHAT_ERROR, 1, "Missing live stream title"));
+        return std::unexpected(ErrorPtr(YOUTUBE_CHAT_ERROR, 1, "Unable to get stream information"));
     }
     // Get stream live chat ID
     auto live_chat_id = match_json_string(*root, "$.items[*].liveStreamingDetails.activeLiveChatId");
     if(!live_chat_id) {
-        return std::unexpected(ErrorPtr(YOUTUBE_CHAT_ERROR, 1, "Missing live chat ID"));
+        return std::unexpected(ErrorPtr(YOUTUBE_CHAT_ERROR, 1, "Unable to get stream information"));
     }
     return StreamInfo{std::move(title), std::move(live_chat_id)};
 }
@@ -144,6 +144,23 @@ std::expected<ResponseInfo, ErrorPtr> parse_chat_messages(peel::ArrayRef<const u
         }
     }
     return result;
+}
+
+ErrorPtr parse_send_receipt(peel::ArrayRef<const uint8_t> response)
+{
+    auto root = parse_json(response);
+    if(!root.has_value()) {
+        return {};
+    }
+    auto error_matches = match_json_path(*root, "$.error");
+    if(error_matches->get_length() > 0) {
+        auto reason = match_json_string(*root, "$.error.message");
+        if(!reason) {
+            reason = "Unknown error";
+        }
+        return ErrorPtr(YOUTUBE_CHAT_ERROR, 1, "Failed to send: %s", reason.c_str());
+    }
+    return {};
 }
 
 peel::RefPtr<glib::Bytes> create_text_message(const char* live_chat_id, const char* message)

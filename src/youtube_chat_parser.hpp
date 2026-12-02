@@ -43,6 +43,8 @@ std::expected<peel::String, ErrorPtr> parse_display_name(peel::ArrayRef<const ui
 
 std::expected<ResponseInfo, ErrorPtr> parse_chat_messages(peel::ArrayRef<const uint8_t> response);
 
+ErrorPtr parse_send_receipt(peel::ArrayRef<const uint8_t> response);
+
 peel::RefPtr<glib::Bytes> create_text_message(const char* live_chat_id, const char* message);
 
 } // namespace youtube
